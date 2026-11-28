@@ -1,35 +1,63 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Kategori</title>
-</head>
-<body>
 
+@extends('layouts.app')
+
+@section('title', 'Edit Kategori')
+
+@section('content')
+
+<div class="detail-header">
     <h1>Edit Kategori</h1>
+    <p>Ubah informasi kategori buku.</p>
+</div>
 
-    @if($errors->any())
-        <ul>
-            @foreach($errors->all() as $error)
-                <li>{{ $error }}</li>
-            @endforeach
-        </ul>
-    @endif
+<div class="detail-card">
 
-    <form action="{{ route('categories.update', $category->id) }}" method="POST">
-        @csrf
-        @method('PUT')
-        
-        <label>Nama Kategori</label>
-        <input type="text"
-               name="name"
-               value="{{ old('name', $category->name) }}">
+    <div class="detail-card-header">
+        <h3>Form Edit Kategori</h3>
+    </div>
 
-        <button type="submit">Update</button>
-    </form>
+    <div class="detail-card-body">
 
-    <br>
+        {{-- Menampilkan pesan error validasi --}}
+        @if ($errors->any())
+            <div style="color: red; margin-bottom: 15px;">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-    <a href="{{ route('categories.index') }}">Kembali</a>
+        <form action="{{ route('categories.update', $category->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-</body>
-</html>
+            <div class="form-group">
+                <label>Nama Kategori</label>
+                <input
+                    type="text"
+                    name="name"
+                    class="form-control"
+                    value="{{ old('name', $category->name) }}"
+                    placeholder="Masukkan nama kategori"
+                    required
+                >
+            </div>
+
+            <div class="detail-actions">
+                <a href="{{ route('categories.index') }}" class="btn btn-secondary">
+                    Kembali
+                </a>
+
+                <button type="submit" class="btn btn-primary">
+                    Update Kategori
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+@endsection

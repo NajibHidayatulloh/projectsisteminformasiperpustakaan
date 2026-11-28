@@ -5,53 +5,79 @@
 
 @section('content')
 
+<div class="detail-header">
     <h1>Edit Anggota</h1>
+    <p>Ubah informasi data anggota perpustakaan.</p>
+</div>
 
-    <form action="{{ route('members.update', $member->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+<div class="detail-card">
 
-        <p>
-            <label for="name">Nama Anggota</label><br>
-            <input
-                type="text"
-                name="name"
-                id="name"
-                value="{{ old('name', $member->name) }}"
-            >
+    <div class="detail-card-header">
+        <h3>Form Edit Anggota</h3>
+    </div>
 
-            @error('name')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+    <div class="detail-card-body">
 
-        <p>
-            <label for="phone">Nomor Telepon</label><br>
-            <input
-                type="text"
-                name="phone"
-                id="phone"
-                value="{{ old('phone', $member->phone) }}"
-            >
+        @if ($errors->any())
+            <div style="color: red; margin-bottom: 15px;">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-            @error('phone')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+        <form action="{{ route('members.update', $member->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-        <p>
-            <label for="address">Alamat</label><br>
-            <textarea name="address" id="address">{{ old('address', $member->address) }}</textarea>
+            <div class="form-group">
+                <label for="name">Nama Anggota</label>
+                <input
+                    type="text"
+                    name="name"
+                    id="name"
+                    class="form-control"
+                    value="{{ old('name', $member->name) }}"
+                    required
+                >
+            </div>
 
-            @error('address')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+            <div class="form-group">
+                <label for="phone">Nomor Telepon</label>
+                <input
+                    type="text"
+                    name="phone"
+                    id="phone"
+                    class="form-control"
+                    value="{{ old('phone', $member->phone) }}"
+                >
+            </div>
 
-        <button type="submit">Simpan Perubahan</button>
+            <div class="form-group">
+                <label for="address">Alamat</label>
+                <textarea
+                    name="address"
+                    id="address"
+                    class="form-control"
+                    rows="4"
+                >{{ old('address', $member->address) }}</textarea>
+            </div>
 
-        <a href="{{ route('members.index') }}">Batal</a>
+            <div class="detail-actions">
+                <a href="{{ route('members.index') }}" class="btn btn-secondary">
+                    Kembali
+                </a>
 
-    </form>
+                <button type="submit" class="btn btn-primary">
+                    Simpan Perubahan
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
 
 @endsection

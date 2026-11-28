@@ -1,81 +1,90 @@
+
 @extends('layouts.app')
+
+@section('title', 'Edit Buku')
 
 @section('content')
 
-<div class="container">
-
+<div class="detail-header">
     <h1>Edit Buku</h1>
+    <p>Ubah informasi data buku.</p>
+</div>
 
-    <form action="{{ route('books.update', $book->id) }}" method="POST">
+<div class="detail-card">
 
-        @csrf
-        @method('PUT')
+    <div class="detail-card-header">
+        <h3>Form Edit Buku</h3>
+    </div>
 
-        <div>
-            <label>Judul Buku</label>
-            <input
-                type="text"
-                name="title"
-                value="{{ old('title', $book->title) }}"
-            >
-        </div>
+    <div class="detail-card-body">
 
-        <div>
-            <label>Penulis</label>
-            <input
-                type="text"
-                name="author"
-                value="{{ old('author', $book->author) }}"
-            >
-        </div>
+        @if ($errors->any())
+            <div style="color: red; margin-bottom: 15px;">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
 
-        <div>
-            <label>Tahun Terbit</label>
-            <input
-                type="number"
-                name="year"
-                value="{{ old('year', $book->year) }}"
-            >
-        </div>
+        <form action="{{ route('books.update', $book->id) }}" method="POST">
+            @csrf
+            @method('PUT')
 
-        <div>
-            <label>Kategori</label>
+            <div class="form-group">
+                <label>Judul Buku</label>
+                <input type="text" name="title"
+                    class="form-control"
+                    value="{{ old('title', $book->title) }}" required>
+            </div>
 
-            <select name="category_id">
+            <div class="form-group">
+                <label>Penulis</label>
+                <input type="text" name="author"
+                    class="form-control"
+                    value="{{ old('author', $book->author) }}" required>
+            </div>
 
-                @foreach ($categories as $category)
+            <div class="form-group">
+                <label>Tahun Terbit</label>
+                <input type="number" name="year"
+                    class="form-control"
+                    value="{{ old('year', $book->year) }}" required>
+            </div>
 
-                    <option
-                        value="{{ old('category_id', $category->id) }}"
-                        {{ $book->category_id == $category->id ? 'selected' : '' }}
-                    >
-                        {{ $category->name }}
-                    </option>
+            <div class="form-group">
+                <label>Kategori</label>
+                <select name="category_id" class="form-control" required>
+                    @foreach ($categories as $category)
+                        <option value="{{ $category->id }}"
+                            {{ old('category_id', $book->category_id) == $category->id ? 'selected' : '' }}>
+                            {{ $category->name }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-                @endforeach
+            <div class="form-group">
+                <label>Stok</label>
+                <input type="number" name="stock"
+                    class="form-control"
+                    value="{{ old('stock', $book->stock) }}" min="0" required>
+            </div>
 
-            </select>
-        </div>
+            <div class="detail-actions">
+                <a href="{{ route('books.index') }}" class="btn btn-secondary">
+                    Kembali
+                </a>
 
-        <div>
-            <label>Stok</label>
-            <input
-                type="number"
-                name="stock"
-                value="{{ old('stock', $book->stock) }}"
-            >
-        </div>
+                <button type="submit" class="btn btn-primary">
+                    Simpan Perubahan
+                </button>
+            </div>
 
-        <button type="submit">
-            Simpan Perubahan
-        </button>
+        </form>
 
-    </form>
-
-    <a href="{{ route('books.index') }}">
-        Kembali
-    </a>
-
+    </div>
 </div>
 
 @endsection

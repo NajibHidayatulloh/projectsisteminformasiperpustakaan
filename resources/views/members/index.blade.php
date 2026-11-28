@@ -27,7 +27,6 @@
                 <th>No</th>
                 <th>Nama</th>
                 <th>No. Telepon</th>
-                <th>Alamat</th>
                 <th>Aksi</th>
             </tr>
         </thead>
@@ -38,7 +37,6 @@
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $member->name }}</td>
                     <td>{{ $member->phone }}</td>
-                    <td>{{ $member->address }}</td>
                     <td>
                         <a href="{{ route('members.show', $member->id) }}"
                            class="btn btn-primary">
