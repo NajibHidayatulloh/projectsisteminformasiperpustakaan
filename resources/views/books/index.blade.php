@@ -1,20 +1,29 @@
+
 @extends('layouts.app')
 
 @section('title', 'Daftar Buku')
 
 @section('content')
 
-    <h1>Daftar Buku</h1>
+<div class="container">
+
+    <div class="detail-header">
+        <h1>Daftar Buku</h1>
+    </div>
 
     @if (session('success'))
-        <p>{{ session('success') }}</p>
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
     @endif
 
-    <a href="{{ route('books.create') }}">Tambah Buku</a>
+    <div class="detail-actions">
+        <a href="{{ route('books.create') }}" class="btn btn-primary">
+            + Tambah Buku
+        </a>
+    </div>
 
-    <br><br>
-
-    <table border="1" cellpadding="8"  width="100%">
+    <table>
         <thead>
             <tr>
                 <th>No</th>
@@ -37,23 +46,39 @@
                     <td>{{ $book->year }}</td>
                     <td>{{ $book->stock }}</td>
                     <td>
-                        <a href="{{ route('books.show', $book->id) }}">Detail</a>
+                        <a href="{{ route('books.show', $book->id) }}"
+                           class="btn btn-primary">
+                            Detail
+                        </a>
 
-                        <a href="{{ route('books.edit', $book->id) }}">Edit</a>
+                        <a href="{{ route('books.edit', $book->id) }}"
+                           class="btn btn-warning">
+                            Edit
+                        </a>
 
-                        <form action="{{ route('books.destroy', $book->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
+                        <form action="{{ route('books.destroy', $book->id) }}"
+                              method="POST"
+                              style="display:inline;"
+                              onsubmit="return confirm('Yakin ingin menghapus buku ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit">Hapus</button>
+
+                            <button type="submit" class="btn btn-danger">
+                                Hapus
+                            </button>
                         </form>
                     </td>
                 </tr>
             @empty
                 <tr>
-                    <td colspan="7">Belum ada buku.</td>
+                    <td colspan="7" style="text-align:center;">
+                        Belum ada buku.
+                    </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+</div>
 
 @endsection

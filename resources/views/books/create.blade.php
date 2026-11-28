@@ -5,72 +5,104 @@
 
 @section('content')
 
-    <h1>Tambah Buku</h1>
+<div class="container">
 
-    <form action="{{ route('books.store') }}" method="POST">
-        @csrf
+    <div class="detail-header">
+        <h1>Tambah Buku</h1>
+    </div>
 
-        <p>
-            <label for="title">Judul</label><br>
-            <input type="text" name="title" id="title"
-                   value="{{ old('title') }}">
+    <div class="detail-card">
 
-            @error('title')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+        <div class="detail-card-header">
+            Form Tambah Buku
+        </div>
 
-        <p>
-            <label for="author">Penulis</label><br>
-            <input type="text" name="author" id="author"
-                   value="{{ old('author') }}">
+        <div class="detail-card-body">
 
-            @error('author')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+            <form action="{{ route('books.store') }}" method="POST">
+                @csrf
 
-        <p>
-            <label for="category_id">Kategori</label><br>
-            <select name="category_id" id="category_id">
-                <option value="">-- Pilih Kategori --</option>
+                <div class="form-group">
+                    <label for="title">Judul</label>
+                    <input type="text" name="title" id="title"
+                           value="{{ old('title') }}"
+                           class="form-control">
 
-                @foreach ($categories as $category)
-                    <option value="{{ $category->id }}"
-                        {{ old('category_id') == $category->id ? 'selected' : '' }}>
-                        {{ $category->name }}
-                    </option>
-                @endforeach
-            </select>
+                    @error('title')
+                        <small style="color:red">{{ $message }}</small>
+                    @enderror
+                </div>
 
-            @error('category_id')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+                <div class="form-group">
+                    <label for="author">Penulis</label>
+                    <input type="text" name="author" id="author"
+                           value="{{ old('author') }}"
+                           class="form-control">
 
-        <p>
-            <label for="year">Tahun Terbit</label><br>
-            <input type="number" name="year" id="year"
-                   value="{{ old('year') }}">
+                    @error('author')
+                        <small style="color:red">{{ $message }}</small>
+                    @enderror
+                </div>
 
-            @error('year')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+                <div class="form-group">
+                    <label for="category_id">Kategori</label>
+                    <select name="category_id" id="category_id"
+                            class="form-control">
 
-        <p>
-            <label for="stock">Stok</label><br>
-            <input type="number" name="stock" id="stock"
-                   value="{{ old('stock', 0) }}">
+                        <option value="">-- Pilih Kategori --</option>
 
-            @error('stock')
-                <br><small style="color:red">{{ $message }}</small>
-            @enderror
-        </p>
+                        @foreach ($categories as $category)
+                            <option value="{{ $category->id }}"
+                                {{ old('category_id') == $category->id ? 'selected' : '' }}>
+                                {{ $category->name }}
+                            </option>
+                        @endforeach
 
-        <button type="submit">Simpan</button>
-        <a href="{{ route('books.index') }}">Batal</a>
+                    </select>
 
-    </form>
+                    @error('category_id')
+                        <small style="color:red">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="year">Tahun Terbit</label>
+                    <input type="number" name="year" id="year"
+                           value="{{ old('year') }}"
+                           class="form-control">
+
+                    @error('year')
+                        <small style="color:red">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                <div class="form-group">
+                    <label for="stock">Stok</label>
+                    <input type="number" name="stock" id="stock"
+                           value="{{ old('stock', 0) }}"
+                           class="form-control">
+
+                    @error('stock')
+                        <small style="color:red">{{ $message }}</small>
+                    @enderror
+                </div>
+
+                <div class="detail-actions">
+                    <a href="{{ route('books.index') }}"
+                       class="btn btn-secondary">
+                        Batal
+                    </a>
+
+                    <button type="submit" class="btn btn-primary">
+                        Simpan
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
 
 @endsection

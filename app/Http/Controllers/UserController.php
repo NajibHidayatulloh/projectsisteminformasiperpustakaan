@@ -65,11 +65,9 @@ class UserController extends Controller
     /**
      * Menampilkan form edit pengguna.
      */
-    public function edit(string $id)
+    public function edit(User $user)
     {
         $this->authorizeAdmin();
-
-        $user = User::findOrFail($id);
 
         return view('users.edit', compact('user'));
     }
@@ -77,11 +75,9 @@ class UserController extends Controller
     /**
      * Memperbarui data pengguna.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, User $user)
     {
         $this->authorizeAdmin();
-
-        $user = User::findOrFail($id);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -110,11 +106,9 @@ class UserController extends Controller
     /**
      * Menghapus pengguna.
      */
-    public function destroy(string $id)
+    public function destroy(User $user)
     {
         $this->authorizeAdmin();
-
-        $user = User::findOrFail($id);
 
         if ($user->id === Auth::id()) {
             return redirect()->route('users.index')

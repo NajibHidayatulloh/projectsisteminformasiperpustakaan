@@ -5,17 +5,23 @@
 
 @section('content')
 
-    <h1>Daftar Kategori</h1>
+<div class="container">
 
-    @if(session('success'))
+    <div class="detail-header">
+        <h1>Daftar Kategori</h1>
+    </div>
+
+    @if (session('success'))
         <p>{{ session('success') }}</p>
     @endif
 
-    <a href="{{ route('categories.create') }}">Tambah Kategori</a>
+    <div class="detail-actions">
+        <a href="{{ route('categories.create') }}" class="btn btn-primary">
+            + Tambah Kategori
+        </a>
+    </div>
 
-    <br><br>
-
-    <table border="1" cellpadding="10"  width="100%">
+    <table>
         <thead>
             <tr>
                 <th>No</th>
@@ -26,25 +32,26 @@
         </thead>
 
         <tbody>
-            @forelse($categories as $category)
+            @forelse ($categories as $category)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
                     <td>{{ $category->id }}</td>
                     <td>{{ $category->name }}</td>
                     <td>
-                        <a href="{{ route('categories.edit', $category->id) }}">
+                        <a href="{{ route('categories.edit', $category->id) }}"
+                           class="btn btn-warning">
                             Edit
                         </a>
 
                         <form action="{{ route('categories.destroy', $category->id) }}"
                               method="POST"
-                              style="display:inline;">
+                              style="display:inline;"
+                              onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
 
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit"
-                                onclick="return confirm('Yakin ingin menghapus kategori ini?')">
+                            <button type="submit" class="btn btn-danger">
                                 Hapus
                             </button>
                         </form>
@@ -52,10 +59,14 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="3">Belum ada kategori.</td>
+                    <td colspan="4" style="text-align:center;">
+                        Belum ada kategori.
+                    </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
+</div>
 
 @endsection

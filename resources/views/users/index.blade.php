@@ -4,8 +4,12 @@
 @section('title', 'Manajemen Pengguna')
 
 @section('content')
+
 <div class="container">
-    <h1>Manajemen Pengguna</h1>
+
+    <div class="detail-header">
+        <h1>Manajemen Pengguna</h1>
+    </div>
 
     @if (session('success'))
         <div class="alert alert-success">
@@ -19,9 +23,13 @@
         </div>
     @endif
 
-    <a href="{{ route('users.create') }}">+ Tambah Pengguna</a>
+    <div class="detail-actions">
+        <a href="{{ route('users.create') }}" class="btn btn-primary">
+            + Tambah Pengguna
+        </a>
+    </div>
 
-    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+    <table>
         <thead>
             <tr>
                 <th>No</th>
@@ -40,15 +48,20 @@
                     <td>{{ $user->email }}</td>
                     <td>{{ ucfirst($user->role) }}</td>
                     <td>
+                        <a href="{{ route('users.edit', $user->id) }}"
+                           class="btn btn-warning">
+                            Edit
+                        </a>
 
                         <form action="{{ route('users.destroy', $user->id) }}"
                               method="POST"
-                              style="display:inline;">
+                              style="display:inline;"
+                              onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+
                             @csrf
                             @method('DELETE')
 
-                            <button type="submit"
-                                onclick="return confirm('Yakin ingin menghapus pengguna ini?')">
+                            <button type="submit" class="btn btn-danger">
                                 Hapus
                             </button>
                         </form>
@@ -56,10 +69,14 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5">Belum ada pengguna.</td>
+                    <td colspan="5" style="text-align:center;">
+                        Belum ada pengguna.
+                    </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
+
 </div>
+
 @endsection

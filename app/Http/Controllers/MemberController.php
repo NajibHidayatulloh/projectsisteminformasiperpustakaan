@@ -33,17 +33,35 @@ class MemberController extends Controller
             ->with('success', 'Anggota berhasil ditambahkan.');
     }
 
-    public function show(string $id)
+    public function show(member $member)
+    {
+        return view('members.show', compact('member'));
+    }
+
+
+public function edit(member $member)
 {
-    $member = Member::findOrFail($id);
-
-    return view('members.show', compact('member'));
-}
-
-public function edit(string $id)
-{
-    $member = Member::findOrFail($id);
-
     return view('members.edit', compact('member'));
 }
+public function update(Request $request, member $member)
+    {
+        $validated = $request->validate([
+            'name'    => 'required|string|max:255',
+            'phone'   => 'required|string|min:10|max:20',
+            'address' => 'required|string',
+        ]);
+
+        $member->update($validated);
+
+        return redirect()->route('members.index')
+            ->with('success', 'Anggota berhasil diperbarui.');
+    }
+     public function destroy(member $member)
+    {
+        
+        $member->delete();
+
+        return redirect()->route('members.index')
+            ->with('success', 'Anggota berhasil dihapus.');
+    }
 }

@@ -5,27 +5,56 @@
 
 @section('content')
 
-    <h1>Detail Anggota</h1>
+<div class="container">
 
-    <p>
-        <strong>Nama:</strong>
-        {{ $member->name }}
-    </p>
+    <div class="detail-header">
+        <h1>Detail Anggota</h1>
+    </div>
 
-    <p>
-        <strong>Nomor Telepon:</strong>
-        {{ $member->phone }}
-    </p>
+    <div class="detail-card">
 
-    <p>
-        <strong>Alamat:</strong>
-        {{ $member->address }}
-    </p>
+        <div class="detail-card-header">
+            Informasi Anggota
+        </div>
 
-    <a href="{{ route('members.index') }}">Kembali</a>
+        <div class="detail-card-body">
 
-    <a href="{{ route('members.edit', $member->id) }}">
-        Edit Anggota
-    </a>
+            <div class="detail-row">
+                <div class="detail-label">Nama</div>
+                <div class="detail-value">
+                    {{ $member->name }}
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Nomor Telepon</div>
+                <div class="detail-value">
+                    {{ $member->phone }}
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-label">Alamat</div>
+                <div class="detail-value">
+                    {{ $member->address }}
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="detail-actions">
+
+        <a href="{{ route('members.index') }}" class="btn btn-secondary">
+            Kembali
+        </a>
+
+        <a href="{{ route('members.edit', $member->id) }}" class="btn btn-warning">
+            Edit Anggota
+        </a>
+
+    </div>
+
+</div>
 
 @endsection
