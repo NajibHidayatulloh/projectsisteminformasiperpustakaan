@@ -21,17 +21,13 @@ class MemberController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $validated = $request->validate([
             'name'    => 'required|string|max:255',
-            'phone'   => 'required|string|max:20',
+            'phone'   => 'required|string|min:10|max:20',
             'address' => 'required|string',
         ]);
 
-        Member::create([
-            'name'    => $request->name,
-            'phone'   => $request->phone,
-            'address' => $request->address,
-        ]);
+        Member::create($validated);
 
         return redirect()->route('members.index')
             ->with('success', 'Anggota berhasil ditambahkan.');

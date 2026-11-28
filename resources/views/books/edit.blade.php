@@ -16,7 +16,7 @@
             <input
                 type="text"
                 name="title"
-                value="{{ $book->title }}"
+                value="{{ old('title', $book->title) }}"
             >
         </div>
 
@@ -25,7 +25,7 @@
             <input
                 type="text"
                 name="author"
-                value="{{ $book->author }}"
+                value="{{ old('author', $book->author) }}"
             >
         </div>
 
@@ -34,7 +34,7 @@
             <input
                 type="number"
                 name="year"
-                value="{{ $book->year }}"
+                value="{{ old('year', $book->year) }}"
             >
         </div>
 
@@ -46,7 +46,7 @@
                 @foreach ($categories as $category)
 
                     <option
-                        value="{{ $category->id }}"
+                        value="{{ old('category_id', $category->id) }}"
                         {{ $book->category_id == $category->id ? 'selected' : '' }}
                     >
                         {{ $category->name }}
@@ -62,7 +62,7 @@
             <input
                 type="number"
                 name="stock"
-                value="{{ $book->stock }}"
+                value="{{ old('stock', $book->stock) }}"
             >
         </div>
 

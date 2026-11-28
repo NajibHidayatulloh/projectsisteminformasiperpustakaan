@@ -40,7 +40,6 @@
                     <td>{{ $user->email }}</td>
                     <td>{{ ucfirst($user->role) }}</td>
                     <td>
-                        <a href="{{ route('users.edit', $user->id) }}">Edit</a>
 
                         <form action="{{ route('users.destroy', $user->id) }}"
                               method="POST"

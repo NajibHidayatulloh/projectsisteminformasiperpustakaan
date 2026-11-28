@@ -50,21 +50,17 @@ class BookController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show(Book $book)
     {
-        $book = Book::with('category')->findOrFail($id);
-
         return view('books.show', compact('book'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Book $book)
     {
-        $book = Book::with('category')->findOrFail($id);
-
-        $categories = Category::all();
+        $categories = Category::orderBy('name')->get();
 
         return view('books.edit', compact('book', 'categories'));
     }
@@ -72,17 +68,17 @@ class BookController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Book $book)
     {
-        $book = Book::findOrFail($id);
-
-        $book->title = $request->title;
-        $book->author = $request->author;
-        $book->year = $request->year;
-        $book->stock = $request->stock;
-        $book->category_id = $request->category_id;
-
-        $book->save();
+        
+        $validated = $request->validate([
+            'title'       => 'required|string|max:255',
+            'author'      => 'required|string|max:255',
+            'year'        => 'required|integer|min:1901|max:' . date('Y'),
+            'stock'       => 'required|integer|min:0',
+            'category_id' => 'required|exists:categories,id',
+        ]);
+       $book->update($validated);
 
         return redirect()->route('books.index')
             ->with('success', 'Buku berhasil diperbarui.');
@@ -91,9 +87,9 @@ class BookController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(book $book)
     {
-        $book = Book::findOrFail($id);
+        
         $book->delete();
 
         return redirect()->route('books.index')
