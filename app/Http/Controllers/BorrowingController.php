@@ -17,8 +17,7 @@ class BorrowingController extends Controller
     public function index()
     {
         $borrowings = Borrowing::with(['member', 'user'])
-            ->latest()
-            ->get();
+            ->latest()->orderByDesc('id')->paginate(5);
 
         return view('borrowings.index', compact('borrowings'));
     }

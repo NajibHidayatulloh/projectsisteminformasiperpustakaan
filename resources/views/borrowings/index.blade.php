@@ -125,4 +125,5 @@
     </tbody>
 </table>
 
+{{ $borrowings->links('vendor.pagination.custom') }}
 @endsection

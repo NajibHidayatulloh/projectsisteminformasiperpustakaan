@@ -13,7 +13,7 @@ class BookController extends Controller
      */
     public function index()
     {
-        $books = Book::all();
+         $books = Book::orderBy('id')->paginate(5);
 
         return view('books.index', compact('books'));
     }

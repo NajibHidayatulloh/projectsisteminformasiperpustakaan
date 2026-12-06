@@ -9,7 +9,7 @@ class MemberController extends Controller
 {
     public function index()
     {
-        $members = Member::all();
+        $members = Member::orderBy('id')->paginate(5);
 
         return view('members.index', compact('members'));
     }

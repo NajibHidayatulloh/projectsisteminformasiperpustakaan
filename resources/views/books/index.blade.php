@@ -39,7 +39,7 @@
         <tbody>
             @forelse ($books as $book)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{ $books->firstItem() + $loop->index }}</td>
                     <td>{{ $book->title }}</td>
                     <td>{{ $book->author }}</td>
                     <td>{{ $book->category->name ?? '-' }}</td>
@@ -78,7 +78,7 @@
             @endforelse
         </tbody>
     </table>
-
+{{ $books->links('vendor.pagination.custom') }}
 </div>
 
 @endsection

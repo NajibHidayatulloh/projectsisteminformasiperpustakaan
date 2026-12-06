@@ -34,7 +34,7 @@
         <tbody>
             @forelse ($members as $member)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
+                    <td>{{  $members->firstItem() + $loop->index }}</td>
                     <td>{{ $member->name }}</td>
                     <td>{{ $member->phone }}</td>
                     <td>
@@ -71,7 +71,7 @@
             @endforelse
         </tbody>
     </table>
-
+{{ $members->links('vendor.pagination.custom') }}
 </div>
 
 @endsection

@@ -7,7 +7,10 @@
 
     <title>@yield('title', 'Sistem Perpustakaan')</title>
 
+ 
+ 
     <style>
+        
         * {
             margin: 0;
             padding: 0;
@@ -306,6 +309,53 @@
         gap: 7px;
     }
 }
+
+        .pagination-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+ 
+        .pagination-info {
+            font-size: 13px;
+            color: #64748b;
+        }
+ 
+        .pagination-list {
+            display: flex;
+            gap: 5px;
+            list-style: none;
+        }
+ 
+        .pagination-list a,
+        .pagination-list span {
+            display: block;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            background: #e2e8f0;
+            color: #334155;
+        }
+ 
+        .pagination-list a:hover {
+            background: #cbd5e1;
+        }
+ 
+        .pagination-list .active span {
+            background: #2563eb;
+            color: white;
+        }
+ 
+        .pagination-list .disabled span {
+            opacity: 0.5;
+        }
+ 
+ 
 
     </style>
 </head>

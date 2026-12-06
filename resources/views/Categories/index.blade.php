@@ -25,7 +25,6 @@
         <thead>
             <tr>
                 <th>No</th>
-                <th>ID</th>
                 <th>Nama Kategori</th>
                 <th>Aksi</th>
             </tr>
@@ -34,8 +33,7 @@
         <tbody>
             @forelse ($categories as $category)
                 <tr>
-                    <td>{{ $loop->iteration }}</td>
-                    <td>{{ $category->id }}</td>
+                    <td>{{  $categories->firstItem() + $loop->index }}</td>
                     <td>{{ $category->name }}</td>
                     <td>
                         <a href="{{ route('categories.edit', $category->id) }}"
@@ -66,7 +64,7 @@
             @endforelse
         </tbody>
     </table>
-
+{{ $categories->links('vendor.pagination.custom') }}
 </div>
 
 @endsection
