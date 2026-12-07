@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Book;
 use App\Models\Category;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 
 class CategoryController extends Controller
@@ -59,9 +61,21 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
-        $category->delete();
+        $jumlahBuku = Book::where('category_id', $category->id)->count();
 
-        return redirect()->route('categories.index')
-            ->with('success', 'Kategori berhasil dihapus.');
+        if ($jumlahBuku > 0) {
+            return redirect()->route('categories.index')
+                ->with('error', 'Kategori tidak dapat dihapus karena masih memiliki ' . $jumlahBuku . ' data buku!');
+        }
+
+        try {
+            $category->delete();
+
+            return redirect()->route('categories.index')
+                ->with('success', 'Kategori berhasil dihapus.');
+        } catch (QueryException $e) {
+            return redirect()->route('categories.index')
+                ->with('error', 'Kategori tidak dapat dihapus karena masih terhubung dengan data lain!');
+        }
     }
 }

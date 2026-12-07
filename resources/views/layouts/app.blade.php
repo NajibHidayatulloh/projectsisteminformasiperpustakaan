@@ -199,6 +199,7 @@
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             font-size: 14px;
+            font-family: inherit;
         }
 
         input:focus, select:focus, textarea:focus {

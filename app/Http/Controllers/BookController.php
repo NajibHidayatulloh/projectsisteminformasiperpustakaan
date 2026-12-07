@@ -87,12 +87,16 @@ class BookController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(book $book)
-    {
-        
-        $book->delete();
+    public function destroy(Book $Book)
+{
+    try {
+        $Book ->delete();
 
         return redirect()->route('books.index')
             ->with('success', 'Buku berhasil dihapus.');
+    } catch (\Illuminate\Database\QueryException $e) {
+        return redirect()->route('books.index')
+            ->with('error', 'Anggota tidak dapat dihapus karena masih memiliki pinjaman aktif atau riwayat transaksi!');
     }
+}
 }

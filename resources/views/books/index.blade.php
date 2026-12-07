@@ -12,8 +12,14 @@
     </div>
 
     @if (session('success'))
-        <div class="alert alert-success">
+        <div style="background:#dcfce7; color:#166534; padding:12px 16px; border-radius:6px; margin-bottom:15px; font-size:14px;">
             {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div style="background:#fee2e2; color:#dc2626; padding:12px 16px; border-radius:6px; margin-bottom:15px; font-size:14px;">
+            {{ session('error') }}
         </div>
     @endif
 

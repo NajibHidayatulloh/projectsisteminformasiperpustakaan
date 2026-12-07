@@ -23,7 +23,7 @@ class MemberController extends Controller
     {
         $validated = $request->validate([
             'name'    => 'required|string|max:255',
-            'phone'   => 'required|string|min:10|max:20',
+            'phone'   => 'required|min:10|max:20',
             'address' => 'required|string',
         ]);
 
@@ -56,12 +56,16 @@ public function update(Request $request, member $member)
         return redirect()->route('members.index')
             ->with('success', 'Anggota berhasil diperbarui.');
     }
-     public function destroy(member $member)
-    {
-        
+    public function destroy(Member $member)
+{
+    try {
         $member->delete();
 
         return redirect()->route('members.index')
             ->with('success', 'Anggota berhasil dihapus.');
+    } catch (\Illuminate\Database\QueryException $e) {
+        return redirect()->route('members.index')
+            ->with('error', 'Anggota tidak dapat dihapus karena masih memiliki pinjaman aktif atau riwayat transaksi!');
     }
+}
 }

@@ -44,7 +44,7 @@
 
                 <div class="form-group">
                     <label>No. Telepon</label>
-                    <input type="text" name="phone"
+                    <input type="number" name="phone"
                            value="{{ old('phone') }}"
                            class="form-control">
 

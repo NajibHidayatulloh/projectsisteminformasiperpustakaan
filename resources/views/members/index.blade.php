@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', 'Daftar Anggota')
@@ -12,7 +11,15 @@
     </div>
 
     @if (session('success'))
-        <p>{{ session('success') }}</p>
+        <div style="background:#dcfce7; color:#166534; padding:12px 16px; border-radius:6px; margin-bottom:15px; font-size:14px;">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    @if (session('error'))
+        <div style="background:#fee2e2; color:#dc2626; padding:12px 16px; border-radius:6px; margin-bottom:15px; font-size:14px;">
+            {{ session('error') }}
+        </div>
     @endif
 
     <div class="detail-actions">
@@ -34,7 +41,7 @@
         <tbody>
             @forelse ($members as $member)
                 <tr>
-                    <td>{{  $members->firstItem() + $loop->index }}</td>
+                    <td>{{ $members->firstItem() + $loop->index }}</td>
                     <td>{{ $member->name }}</td>
                     <td>{{ $member->phone }}</td>
                     <td>
@@ -64,14 +71,15 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="5" style="text-align:center;">
+                    <td colspan="4" style="text-align:center;">
                         Belum ada data anggota.
                     </td>
                 </tr>
             @endforelse
         </tbody>
     </table>
-{{ $members->links('vendor.pagination.custom') }}
+
+    {{ $members->links('vendor.pagination.custom') }}
 </div>
 
 @endsection
